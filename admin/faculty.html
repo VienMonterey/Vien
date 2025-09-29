@@ -45,6 +45,20 @@
                 border-radius: 50%;
                 object-fit: cover;
             }
+            #facultyeditmodal{
+              background-color: var(--apple-green);
+              color: white;
+            }
+            #facultysave{
+              background-color: var(--apple-green);
+              color: white;
+
+            }
+            #addnewfaculty{
+              background-color: var(--apple-green);
+              color: white;
+
+            }
         </style>
     </head>
     <body class="sb-nav-fixed">
@@ -132,9 +146,10 @@
                                 </ol>
                             </div>
                             <div>
-                                <button type="button" class="btn btn-primary">
-                                    <i class="fas fa-plus"></i> Add New Faculty
-                                </button>
+                               <button class="btn btn-success" id = "addnewfaculty" data-bs-toggle="modal" data-bs-target="#addNewFaculty">
+                                   <i class="fas fa-plus"></i> Add New Faculty
+                               </button>
+
                             </div>
                         </div>
                         <div class="card mb-4">
@@ -169,8 +184,8 @@
                                             <td>john.smith@msu.edu</td>
                                             <td><span class="badge bg-success">Active</span></td>
                                             <td class="action-buttons">
-                                                <button class="btn btn-primary btn-sm"><i class="fas fa-edit"></i></button>
-                                                <button class="btn btn-info btn-sm" data-bs-toggle="modal" data-bs-target="#viewingFaculty"><i class="fas fa-eye"></i></button>
+                                                <button class="btn btn-primary btn-sm" data-bs-toggle="modal" data-bs-target="#editingFaculty1"><i class="fas fa-edit"></i></button>
+                                                <button class="btn btn-info btn-sm" data-bs-toggle="modal" data-bs-target="#viewingFaculty1"><i class="fas fa-eye"></i></button>
                                                 <button class="btn btn-danger btn-sm" data-bs-toggle="modal" data-bs-target="#deletingFaculty"><i class="fas fa-trash"></i></button>
                                             </td>
                                         </tr>
@@ -185,8 +200,8 @@
                                             <td>maria.garcia@msu.edu</td>
                                             <td><span class="badge bg-success">Active</span></td>
                                             <td class="action-buttons">
-                                                <button class="btn btn-primary btn-sm"><i class="fas fa-edit"></i></button>
-                                                <button class="btn btn-info btn-sm" data-bs-toggle="modal" data-bs-target="#viewingFaculty"><i class="fas fa-eye"></i></button>
+                                                <button class="btn btn-primary btn-sm" data-bs-toggle="modal" data-bs-target="#editingFaculty2"><i class="fas fa-edit"></i></button>
+                                                <button class="btn btn-info btn-sm" data-bs-toggle="modal" data-bs-target="#viewingFaculty1"><i class="fas fa-eye"></i></button>
                                                 <button class="btn btn-danger btn-sm" data-bs-toggle="modal" data-bs-target="#deletingFaculty"><i class="fas fa-trash"></i></button>
                                             </td>
                                         </tr>
@@ -201,8 +216,8 @@
                                             <td>robert.chen@msu.edu</td>
                                             <td><span class="badge bg-success">Active</span></td>
                                             <td class="action-buttons">
-                                                <button class="btn btn-primary btn-sm"><i class="fas fa-edit"></i></button>
-                                                <button class="btn btn-info btn-sm" data-bs-toggle="modal" data-bs-target="#viewingFaculty"><i class="fas fa-eye"></i></button>
+                                                <button class="btn btn-primary btn-sm" data-bs-toggle="modal" data-bs-target="#editingFaculty3"><i class="fas fa-edit"></i></button>
+                                                <button class="btn btn-info btn-sm" data-bs-toggle="modal" data-bs-target="#viewingFaculty1"><i class="fas fa-eye"></i></button>
                                                 <button class="btn btn-danger btn-sm" data-bs-toggle="modal" data-bs-target="#deletingFaculty"><i class="fas fa-trash"></i></button>
                                             </td>
                                         </tr>
@@ -217,8 +232,8 @@
                                             <td>sarah.johnson@msu.edu</td>
                                             <td><span class="badge bg-warning text-dark">On Leave</span></td>
                                             <td class="action-buttons">
-                                                <button class="btn btn-primary btn-sm"><i class="fas fa-edit"></i></button>
-                                                <button class="btn btn-info btn-sm" data-bs-toggle="modal" data-bs-target="#viewingFaculty"><i class="fas fa-eye"></i></button>
+                                                 <button class="btn btn-primary btn-sm" data-bs-toggle="modal" data-bs-target="#editingFaculty4"><i class="fas fa-edit"></i></button>
+                                                <button class="btn btn-info btn-sm" data-bs-toggle="modal" data-bs-target="#viewingFaculty1"><i class="fas fa-eye"></i></button>
                                                 <button class="btn btn-danger btn-sm" data-bs-toggle="modal" data-bs-target="#deletingFaculty"><i class="fas fa-trash"></i></button>
                                             </td>
                                         </tr>
@@ -265,7 +280,8 @@
         </div>
 
         <!--MODAL VIEWING OF USERS-->
-        <div class="modal fade" id="viewingFaculty" tabindex="-1" aria-labelledby="viewingModalLabel" aria-hidden="true">
+        <!--ViewingFaculty1-->
+         <div class="modal fade" id="viewingFaculty1" tabindex="-1" aria-labelledby="viewingModalLabel" aria-hidden="true">
             <div class="modal-dialog modal-dialog">
                 <div class="modal-content">
                     <div class="modal-header bg-primary text-white">
@@ -274,11 +290,12 @@
                     </div>
                     <div class="modal-body">
 
-                        <p><strong>ID:</strong> <span id="viewingUserId"></span></p>
-                        <p><strong>Name:</strong> <span id="viewingUserName"></span></p>
-                        <p><strong>Email:</strong> <span id="viewingUserEmail"></span></p>
-                        <p><strong>Role:</strong> <span id="viewingUserRole"></span></p>
-                        
+                        <p><strong>ID:</strong> F001</p>
+                        <p><strong>Name:</strong>Dr.John Smith</p>
+                        <p><strong>Department:</strong>Computer Science</p>
+                        <p><strong>Position:</strong>Department Head</p>
+                        <p><strong>Contact:</strong> john.smith@.msu.edu</p>
+                        <p><strong>Status:</strong> Active</p>
                     </div>
                     <div class="modal-footer">
                         <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
@@ -286,6 +303,385 @@
                 </div>
             </div>
         </div>
+
+
+         <!--ViewingFaculty2-->
+         <div class="modal fade" id="viewingFaculty2" tabindex="-1" aria-labelledby="viewingModalLabel" aria-hidden="true">
+            <div class="modal-dialog modal-dialog">
+                <div class="modal-content">
+                    <div class="modal-header bg-primary text-white">
+                        <h5 class="modal-title" id="viewingModalLabel"><i class="fas fa-eye"></i> Viewing User Details</h5>
+                        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                    </div>
+                    <div class="modal-body">
+
+                        <p><strong>ID:</strong> F002</p>
+                        <p><strong>Name:</strong>Prof.Maria Garcia</p>
+                        <p><strong>Department:</strong>Information Technology</p>
+                        <p><strong>Position:</strong>Professor</p>
+                        <p><strong>Contact:</strong> maria.garcia@.msu.edu</p>
+                        <p><strong>Status:</strong> Active</p>
+                    </div>
+                    <div class="modal-footer">
+                        <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!--ViewingFaculty3-->
+         <div class="modal fade" id="viewingFaculty3" tabindex="-1" aria-labelledby="viewingModalLabel" aria-hidden="true">
+            <div class="modal-dialog modal-dialog">
+                <div class="modal-content">
+                    <div class="modal-header bg-primary text-white">
+                        <h5 class="modal-title" id="viewingModalLabel"><i class="fas fa-eye"></i> Viewing User Details</h5>
+                        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                    </div>
+                    <div class="modal-body">
+
+                        <p><strong>ID:</strong> F003/p>
+                        <p><strong>Name:</strong>Dr.Robert Chen</p>
+                        <p><strong>Department:</strong>Computer Science</p>
+                        <p><strong>Position:</strong>Associate Professor</p>
+                        <p><strong>Contact:</strong> robert.chen@.msu.edu</p>
+                        <p><strong>Status:</strong> Active</p>
+                    </div>
+                    <div class="modal-footer">
+                        <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!--ViewingFaculty4-->
+         <div class="modal fade" id="viewingFaculty4" tabindex="-1" aria-labelledby="viewingModalLabel" aria-hidden="true">
+            <div class="modal-dialog modal-dialog">
+                <div class="modal-content">
+                    <div class="modal-header bg-primary text-white">
+                        <h5 class="modal-title" id="viewingModalLabel"><i class="fas fa-eye"></i> Viewing User Details</h5>
+                        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                    </div>
+                    <div class="modal-body">
+
+                        <p><strong>ID:</strong> F004/p>
+                        <p><strong>Name:</strong>Prof.Sarah Johnson</p>
+                        <p><strong>Department:</strong>Information Technology</p>
+                        <p><strong>Position:</strong>Assistant Professor</p>
+                        <p><strong>Contact:</strong> sarah.johnson@.msu.edu</p>
+                        <p><strong>Status:</strong> On leave</p>
+                    </div>
+                    <div class="modal-footer">
+                        <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+
+        <!-- MODAL FOR EDITING FACULTY -->
+
+<!-- Faculty1 Edit Modal -->
+<div class="modal fade" id="editingFaculty1" tabindex="-1" aria-labelledby="editFacultyLabel1" aria-hidden="true">
+  <div class="modal-dialog modal-dialog">
+    <div class="modal-content">
+      <div class="modal-header" id="facultyeditmodal">
+        <h5 class="modal-title" id="editFacultyLabel1"><i class="fas fa-edit"></i> Edit Faculty Details</h5>
+        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+      </div>
+
+      <form action="" method="POST">
+        <div class="modal-body">
+          <div class="mb-3">
+            <label for="facultyId1" class="form-label">Faculty ID</label>
+            <input type="text" class="form-control" id="facultyId1" value="F001" readonly>
+          </div>
+          <div class="mb-3">
+            <label for="facultyName1" class="form-label">Name</label>
+            <input type="text" class="form-control" id="facultyName1" value="Dr. John Smith">
+          </div>
+          <div class="mb-3">
+            <label for="facultyDept1" class="form-label">Department</label>
+            <select class="form-select" id="facultyDept1">
+              <option selected>Computer Science</option>
+              <option>Information Technology</option>
+              <option>Information Systems</option>
+            </select>
+          </div>
+          <div class="mb-3">
+            <label for="facultyPos1" class="form-label">Position</label>
+            <select class="form-select" id="facultyPos1">
+              <option selected>Department Head</option>
+              <option>Professor</option>
+              <option>Associate Professor</option>
+              <option>Assistant Professor</option>
+            </select>
+          </div>
+          <div class="mb-3">
+            <label for="facultyContact1" class="form-label">Contact</label>
+            <input type="email" class="form-control" id="facultyContact1" value="john.smith@msu.edu">
+          </div>
+          <div class="mb-3">
+            <label for="facultyStatus1" class="form-label">Status</label>
+            <select class="form-select" id="facultyStatus1">
+              <option selected>Active</option>
+              <option>On Leave</option>
+              <option>Retired</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="modal-footer">
+          <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancel</button>
+          <button type="submit" class="btn btn-success" id="facultysave">Save Changes</button>
+        </div>
+      </form>
+    </div>
+  </div>
+</div>
+
+
+<!-- Faculty2 Edit Modal -->
+<div class="modal fade" id="editingFaculty2" tabindex="-1" aria-labelledby="editFacultyLabel2" aria-hidden="true">
+  <div class="modal-dialog modal-dialog">
+    <div class="modal-content">
+      <div class="modal-header" id="facultyeditmodal">
+        <h5 class="modal-title" id="editFacultyLabel2"><i class="fas fa-edit"></i> Edit Faculty Details</h5>
+        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+      </div>
+
+      <form action="" method="POST">
+        <div class="modal-body">
+          <div class="mb-3">
+            <label for="facultyId2" class="form-label">Faculty ID</label>
+            <input type="text" class="form-control" id="facultyId2" value="F002" readonly>
+          </div>
+          <div class="mb-3">
+            <label for="facultyName2" class="form-label">Name</label>
+            <input type="text" class="form-control" id="facultyName2" value="Prof. Maria Garcia">
+          </div>
+          <div class="mb-3">
+            <label for="facultyDept2" class="form-label">Department</label>
+            <select class="form-select" id="facultyDept2">
+              <option>Computer Science</option>
+              <option selected>Information Technology</option>
+              <option>Information Systems</option>
+            </select>
+          </div>
+          <div class="mb-3">
+            <label for="facultyPos2" class="form-label">Position</label>
+            <select class="form-select" id="facultyPos2">
+              <option>Department Head</option>
+              <option selected>Professor</option>
+              <option>Associate Professor</option>
+              <option>Assistant Professor</option>
+            </select>
+          </div>
+          <div class="mb-3">
+            <label for="facultyContact2" class="form-label">Contact</label>
+            <input type="email" class="form-control" id="facultyContact2" value="maria.garcia@msu.edu">
+          </div>
+          <div class="mb-3">
+            <label for="facultyStatus2" class="form-label">Status</label>
+            <select class="form-select" id="facultyStatus2">
+              <option selected>Active</option>
+              <option>On Leave</option>
+              <option>Retired</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="modal-footer">
+          <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancel</button>
+          <button type="submit" class="btn btn-success" id="facultysave">Save Changes</button>
+        </div>
+      </form>
+    </div>
+  </div>
+</div>
+
+
+<!-- Faculty3 Edit Modal -->
+<div class="modal fade" id="editingFaculty3" tabindex="-1" aria-labelledby="editFacultyLabel3" aria-hidden="true">
+  <div class="modal-dialog modal-dialog">
+    <div class="modal-content">
+      <div class="modal-header" id="facultyeditmodal">
+        <h5 class="modal-title" id="editFacultyLabel3"><i class="fas fa-edit"></i> Edit Faculty Details</h5>
+        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+      </div>
+
+      <form action="" method="POST">
+        <div class="modal-body">
+          <div class="mb-3">
+            <label for="facultyId3" class="form-label">Faculty ID</label>
+            <input type="text" class="form-control" id="facultyId3" value="F003" readonly>
+          </div>
+          <div class="mb-3">
+            <label for="facultyName3" class="form-label">Name</label>
+            <input type="text" class="form-control" id="facultyName3" value="Dr. Robert Chen">
+          </div>
+          <div class="mb-3">
+            <label for="facultyDept3" class="form-label">Department</label>
+            <select class="form-select" id="facultyDept3">
+              <option selected>Computer Science</option>
+              <option>Information Technology</option>
+              <option>Information Systems</option>
+            </select>
+          </div>
+          <div class="mb-3">
+            <label for="facultyPos3" class="form-label">Position</label>
+            <select class="form-select" id="facultyPos3">
+              <option>Department Head</option>
+              <option>Professor</option>
+              <option selected>Associate Professor</option>
+              <option>Assistant Professor</option>
+            </select>
+          </div>
+          <div class="mb-3">
+            <label for="facultyContact3" class="form-label">Contact</label>
+            <input type="email" class="form-control" id="facultyContact3" value="robert.chen@msu.edu">
+          </div>
+          <div class="mb-3">
+            <label for="facultyStatus3" class="form-label">Status</label>
+            <select class="form-select" id="facultyStatus3">
+              <option selected>Active</option>
+              <option>On Leave</option>
+              <option>Retired</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="modal-footer">
+          <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancel</button>
+          <button type="submit" class="btn btn-success" id="facultysave">Save Changes</button>
+        </div>
+      </form>
+    </div>
+  </div>
+</div>
+
+
+<!-- Faculty4 Edit Modal -->
+<div class="modal fade" id="editingFaculty4" tabindex="-1" aria-labelledby="editFacultyLabel4" aria-hidden="true">
+  <div class="modal-dialog modal-dialog">
+    <div class="modal-content">
+      <div class="modal-header" id="facultyeditmodal">
+        <h5 class="modal-title" id="editFacultyLabel4"><i class="fas fa-edit"></i> Edit Faculty Details</h5>
+        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+      </div>
+
+      <form action="" method="POST">
+        <div class="modal-body">
+          <div class="mb-3">
+            <label for="facultyId4" class="form-label">Faculty ID</label>
+            <input type="text" class="form-control" id="facultyId4" value="F004" readonly>
+          </div>
+          <div class="mb-3">
+            <label for="facultyName4" class="form-label">Name</label>
+            <input type="text" class="form-control" id="facultyName4" value="Prof. Sarah Johnson">
+          </div>
+          <div class="mb-3">
+            <label for="facultyDept4" class="form-label">Department</label>
+            <select class="form-select" id="facultyDept4">
+              <option>Computer Science</option>
+              <option selected>Information Technology</option>
+              <option>Information Systems</option>
+            </select>
+          </div>
+          <div class="mb-3">
+            <label for="facultyPos4" class="form-label">Position</label>
+            <select class="form-select" id="facultyPos4">
+              <option>Department Head</option>
+              <option>Professor</option>
+              <option>Associate Professor</option>
+              <option selected>Assistant Professor</option>
+            </select>
+          </div>
+          <div class="mb-3">
+            <label for="facultyContact4" class="form-label">Contact</label>
+            <input type="email" class="form-control" id="facultyContact4" value="sarah.johnson@msu.edu">
+          </div>
+          <div class="mb-3">
+            <label for="facultyStatus4" class="form-label">Status</label>
+            <select class="form-select" id="facultyStatus4">
+              <option>Active</option>
+              <option selected>On Leave</option>
+              <option>Retired</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="modal-footer">
+          <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancel</button>
+          <button type="submit" class="btn btn-success" id="facultysave">Save Changes</button>
+        </div>
+      </form>
+    </div>
+  </div>
+</div>
+
+
+
+<!-- ADD NEW FACULTY MODAL -->
+<div class="modal fade" id="addNewFaculty" tabindex="-1" aria-labelledby="addFacultyLabel" aria-hidden="true">
+  <div class="modal-dialog modal-dialog">
+    <div class="modal-content">
+      <div class="modal-header " id="facultyeditmodal">
+        <h5 class="modal-title" id="addFacultyLabel"><i class="fas fa-user-tie"></i> Add New Faculty</h5>
+        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+      </div>
+
+      <form action="" method="POST">
+        <div class="modal-body">
+          <div class="mb-3">
+            <label for="facultyId" class="form-label">Faculty ID</label>
+            <input type="text" class="form-control" id="facultyId" placeholder="Enter Faculty ID">
+          </div>
+          <div class="mb-3">
+            <label for="facultyName" class="form-label">Full Name</label>
+            <input type="text" class="form-control" id="facultyName" placeholder="Enter full name">
+          </div>
+          <div class="mb-3">
+            <label for="facultyDept" class="form-label">Department</label>
+            <select class="form-select" id="facultyDept">
+              <option selected disabled>Select Department</option>
+              <option>Computer Science</option>
+              <option>Information Technology</option>
+              <option>Information Systems</option>
+            </select>
+          </div>
+          <div class="mb-3">
+            <label for="facultyPos" class="form-label">Position</label>
+            <select class="form-select" id="facultyPos">
+              <option selected disabled>Select Position</option>
+              <option>Department Head</option>
+              <option>Professor</option>
+              <option>Associate Professor</option>
+              <option>Assistant Professor</option>
+            </select>
+          </div>
+          <div class="mb-3">
+            <label for="facultyEmail" class="form-label">Email</label>
+            <input type="email" class="form-control" id="facultyEmail" placeholder="Enter email address">
+          </div>
+          <div class="mb-3">
+            <label for="facultyStatus" class="form-label">Status</label>
+            <select class="form-select" id="facultyStatus">
+              <option selected>Active</option>
+              <option>On Leave</option>
+              <option>Retired</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="modal-footer">
+          <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancel</button>
+          <button type="submit" class="btn btn-success" id="facultysave">Add Faculty</button>
+        </div>
+      </form>
+    </div>
+  </div>
+</div>
+
 
 
         <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.2.3/dist/js/bootstrap.bundle.min.js" crossorigin="anonymous"></script>
@@ -298,19 +694,6 @@
                     new simpleDatatables.DataTable(datatablesSimple);
                 }
             });
-        </script>
-        <script>
-            // Example static data
-            const userData = {
-                id: "F001",
-                name: "Dr. John Smith",
-                email: "john.smith@msu.edu",
-                role: "Department Head"
-            };
-            document.getElementById("viewingUserId").textContent = userData.id;
-            document.getElementById("viewingUserName").textContent = userData.name;
-            document.getElementById("viewingUserEmail").textContent = userData.email;
-            document.getElementById("viewingUserRole").textContent = userData.role;
         </script>
     </body>
 </html>
